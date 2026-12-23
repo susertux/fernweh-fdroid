@@ -4,7 +4,7 @@ config.yml
 config/
 metadata/
 .cache/
-repo-icon.png
+/repo-icon.png
 # repo/ ist nur lokaler Arbeitsstand, committed wird public/repo/
 # (leading slash: nur das Root-repo/ ignorieren, nicht public/repo/)
 /repo/

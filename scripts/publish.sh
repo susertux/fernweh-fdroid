@@ -104,6 +104,8 @@ echo "== 4/5 fdroid update (Index bauen + signieren)"
 fdroid update
 
 echo "== 4b/5 Nach public/repo/ spiegeln (Pages-Output)"
+# Repo-Icon an den Pfad kopieren, den der Index referenziert (repo-icon.png)
+[ -f repo/icons/repo-icon.png ] && cp repo/icons/repo-icon.png repo/repo-icon.png
 mkdir -p public
 rm -rf public/repo
 cp -r repo public/repo
