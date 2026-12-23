@@ -3,7 +3,7 @@
 Inoffizielles, vom Autor selbst gepflegtes F-Droid-Repo für
 [Fernweh](https://github.com/susertux/fernweh) (`dev.susertux.fernweh`).
 
-**Repo-URL:** `https://fdroid.haustein.cc/repo` (sobald das Cloudflare-Pages-Projekt verbunden ist)
+**Repo-URL:** `https://fdroid.haustein.cc/repo` — **live** (Cloudflare Pages, Git-Integration, deployt bei jedem Push)
 
 ## Für Nutzer: Repo zu F-Droid hinzufügen
 
