@@ -1,0 +1,18 @@
+# Template — scripts/publish.sh generiert daraus die lokale config.yml
+# (Platzhalter __SDK_PATH__, __KEYSTORE__, __KEYSTORE_PASS__, __KEY_PASS__ ersetzen).
+# Die generierte config.yml ist gitignored, sie enthält Pfade und Passwörter.
+
+repo_url: https://fdroid.haustein.cc/repo
+repo_name: "Fernweh (Autor-Repo, nicht kuratiert)"
+repo_description: "Eigenes F-Droid-Repo des Autors für Fernweh (dev.susertux.fernweh). Nicht vom F-Droid-Team kuratiert; die App ist zusätzlich über GitHub Releases/Obtainium erhältlich."
+repo_icon: repo-icon.png
+
+sdk_path: __SDK_PATH__
+
+keystore: __KEYSTORE__
+keystorepass: __KEYSTORE_PASS__
+keypass: __KEY_PASS__
+repo_keyalias: fernweh-repo
+keydname: "CN=fdroid.haustein.cc, O=susertux, C=DE"
+
+archive_older: 3

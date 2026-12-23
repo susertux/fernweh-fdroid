@@ -1,0 +1,14 @@
+# Beim Publish lokal generiert — enthalten maschinenspezifische Pfade und Secrets,
+# deshalb NIEMALS committen:
+config.yml
+config/
+metadata/
+.cache/
+repo-icon.png
+# repo/ ist nur lokaler Arbeitsstand, committed wird public/repo/
+repo/
+
+# Repo-Signing-Key gehört niemals ins Repo (ligt unter ~/.fernweh-fdroid/):
+*.jks
+*.keystore
+secrets/
