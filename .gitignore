@@ -6,7 +6,10 @@ metadata/
 .cache/
 repo-icon.png
 # repo/ ist nur lokaler Arbeitsstand, committed wird public/repo/
-repo/
+# (leading slash: nur das Root-repo/ ignorieren, nicht public/repo/)
+/repo/
+/archive/
+/tmp/
 
 # Repo-Signing-Key gehört niemals ins Repo (ligt unter ~/.fernweh-fdroid/):
 *.jks
