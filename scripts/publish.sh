@@ -66,14 +66,10 @@ for LOC in de-DE en-US; do
 done
 cp "metadata/$PKG/en-US/images/icon.png" repo-icon.png
 
-# Kategorien-Definitionen von fdroiddata (u. a. Kategorie "Timer") inkl. Icon-PNGs,
-# die die aktuelle categories.yml referenziert
-mkdir -p config
-curl -fsSL "https://gitlab.com/fdroid/fdroiddata/-/raw/master/config/categories.yml" \
-  -o config/categories.yml
-grep -oE 'icon: [^ ]+\.png' config/categories.yml | awk '{print $2}' | sort -u | while read -r icon; do
-  curl -fsSL "https://gitlab.com/fdroid/fdroiddata/-/raw/master/config/$icon" -o "config/$icon"
-done
+# Kategorien werden aus den App-Metadaten auto-definiert; keine fdroiddata-Dateien.
+rm -f config/categories.yml config/category_*.png
+rmdir config 2>/dev/null || true
+rm -f repo/icons/category_*.png
 
 echo "== 2/5 Release-APK holen"
 VERSION=$(grep -E '^CurrentVersion:' "metadata/$PKG.yml" | head -1 | awk '{print $2}' | tr -d "\"'")
