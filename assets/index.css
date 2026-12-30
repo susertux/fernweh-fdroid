@@ -1,0 +1,162 @@
+/*
+  Eigene Styles für die Repo-Startseite, manuell gepflegt (Quelle: assets/index.css).
+  SPDX-License-Identifier: Apache-2.0
+
+  Wird von scripts/publish.sh nach `fdroid update` nach repo/ installiert.
+*/
+
+:root {
+  --farbe-hintergrund: #eef2f5;
+  --farbe-karte: #ffffff;
+  --farbe-text: #1f2a33;
+  --farbe-dezent: #5a6b78;
+  --farbe-akzent: #0b6e4f;
+  --farbe-akzent-dunkel: #08503a;
+  --farbe-linie: #d7e0e7;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  background-color: var(--farbe-hintergrund);
+  color: var(--farbe-text);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--farbe-akzent-dunkel);
+}
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.9em;
+  background-color: var(--farbe-hintergrund);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--farbe-akzent);
+  color: #ffffff;
+}
+
+.site-logo {
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.site-title h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.site-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.content {
+  max-width: 46rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.panel {
+  background-color: var(--farbe-karte);
+  border: 1px solid var(--farbe-linie);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+  color: var(--farbe-akzent-dunkel);
+  border-bottom: 2px solid var(--farbe-linie);
+  padding-bottom: 0.4rem;
+}
+
+.count {
+  color: var(--farbe-dezent);
+  font-weight: normal;
+  font-size: 0.9rem;
+}
+
+.steps {
+  padding-left: 1.25rem;
+}
+
+.repo-url {
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.repo-url code {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  background-color: var(--farbe-akzent);
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.fingerprint {
+  word-break: break-all;
+  font-size: 0.85rem;
+  color: var(--farbe-dezent);
+}
+
+.qr-box {
+  margin: 1rem 0 0;
+  text-align: center;
+}
+
+.qr-box img {
+  border: 1px solid var(--farbe-linie);
+  border-radius: 8px;
+  padding: 0.5rem;
+  background-color: #ffffff;
+}
+
+.qr-box figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--farbe-dezent);
+}
+
+.app-card h3 {
+  margin: 0 0 0.25rem;
+}
+
+.app-meta {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--farbe-dezent);
+}
+
+.site-footer {
+  max-width: 46rem;
+  margin: 1rem auto 2rem;
+  padding: 0 1rem;
+  font-size: 0.8rem;
+  color: var(--farbe-dezent);
+  text-align: center;
+}
+
+@media (max-width: 40rem) {
+  .site-header {
+    flex-direction: column;
+    text-align: center;
+  }
+}

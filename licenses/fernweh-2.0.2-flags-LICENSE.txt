@@ -1,0 +1,19 @@
+Länderflaggen in diesem Ordner (w320/<ISO-3166-alpha-2>.png)
+
+Quelle:  https://flagcdn.com/  (flagcdn.com)
+Basis:   Wikimedia Commons (https://commons.wikimedia.org/)
+Lizenz:  Public Domain — freie Nutzung, auch kommerziell, ohne Attribution.
+
+flagcdn.com bittet um einen Backlink auf https://flagpedia.net/ (siehe README.md).
+Heruntergeladen am 2026-12-13.
+
+Zusätzlich „Other flags“ (Organisationen/Regionen: eu, un, nato, arab, asean, afu,
+eac, cefta, es-ct, es-ga, es-pv, iq-kr, pt-20, pt-30, bq-bo, bq-se, sh-ac, sh-hl,
+sh-ta): SVGs von lipis/flag-icons (https://flagicons.lipis.dev/, MIT-Lizenz,
+https://github.com/lipis/flag-icons/blob/main/LICENSE) via jsDelivr, lokal mit
+rsvg-convert nach PNG 320x240 konvertiert. Lizenz: MIT — dieser Vermerk genügt.
+
+Regionen (es-* und nf-*, ~266 Dateien als .jpg): Bilder von
+https://www.nationalflaggen.de/flaggen/regionen (rechteckige Flaggen, in Wahrheit
+JPEG trotz .gif-Endung). Flaggen sind gemeinfrei (Public Domain). Heruntergeladen
+am 2026-12-13.

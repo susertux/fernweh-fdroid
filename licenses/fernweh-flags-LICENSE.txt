@@ -1,0 +1,21 @@
+Flaggen in diesem Ordner (273 PNG-Dateien, jeweils 320 × 240 Pixel)
+
+Quelle: lipis/flag-icons 7.10.0
+Upstream: https://github.com/lipis/flag-icons
+Pin: Commit 800b69b1fdc022f14592d15ee4335d1db3b0f723
+SVG-Pfade: flags/4x3/<code>.svg
+Lizenz des Ausgangsmaterials: MIT
+Copyright (c) 2013 Panayiotis Lipiridis
+
+Konvertierung:
+Die SVG-Dateien wurden lokal mit resvg 0.46.0 und den Optionen
+--width 320 --height 240 als RGBA-PNG mit 320 × 240 Pixeln gerendert.
+Die PNG-Dateinamen entsprechen den Code-Namen der verwendeten SVG-Dateien.
+Die PNGs sind Formatkonvertierungen dieses MIT-lizenzierten Ausgangsmaterials;
+für ihre Weitergabe gelten die MIT-Bedingungen des Ausgangsmaterials.
+
+Der vollständige MIT-Lizenztext einschließlich Copyright und Permission Notice
+liegt unter ../licenses/lipis-MIT.txt (app/src/main/assets/licenses/lipis-MIT.txt).
+Die Flaggen bleiben Drittmaterial unter MIT; die Apache-2.0-Lizenz des eigenen
+App-Codes ändert deren Lizenz nicht. Der Apache-2.0-Volltext für den eigenen
+Code liegt unter ../licenses/Apache-2.0.txt.

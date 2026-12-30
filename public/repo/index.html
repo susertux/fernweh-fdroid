@@ -1,56 +1,82 @@
-<!-- auto-generated - fdroid index updates will overwrite this file -->
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-  <head>
-    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
-    <meta content="width=device-width; initial-scale=1.0; minimum-scale=0.5; maximum-scale=2.0; user-scalable=1;" name="viewport">
-    <title>
-   Fernweh (Autor-Repo, nicht kuratiert)
-    </title>
-    <base href="index.html">
-    <link href="index.css" rel="stylesheet" type="text/css">
-    <link href="icons/repo-icon.png" rel="icon" type="image/png">
-    <link href="icons/repo-icon.png" rel="shortcut icon" type="image/png">
-    <meta content="Fernweh (Autor-Repo, nicht kuratiert)" property="og:site_name">
-    <meta content="Fernweh (Autor-Repo, nicht kuratiert)" property="og:title">
-    <meta content property="og:determiner">
-    <meta content="Eigenes F-Droid-Repo des Autors für Fernweh (dev.susertux.fernweh). Nicht vom F-Droid-Team kuratiert; die App ist zusätzlich über GitHub Releases/Obtainium erhältlich." property="og:description">
-    <meta content="index,nofollow" name="robots">
-  </head>
-  <body>
-    <h2>
-      Fernweh (Autor-Repo, nicht kuratiert)
-    </h2>
-    <div id="intro">
-      <p style="margin-bottom:.2em;">
-        <span style="float:right;width:100px;margin-left:.5em;">
-          <a href="index.png" title="QR: test">
-            <img alt="QR: test" src="index.png" width="100">
-          </a>
-        </span>
-        Eigenes F-Droid-Repo des Autors für Fernweh (dev.susertux.fernweh). Nicht vom F-Droid-Team kuratiert; die App ist zusätzlich über GitHub Releases/Obtainium erhältlich.
-        <br>
-        <br>
-        Currently it serves
-        <kbd>
-          1
-        </kbd>
-        apps. To add it to your F-Droid app, scan the QR code (click it to enlarge) or use this link:
-      </p>
-      <p class="center" style="margin-top:.5em">
-        <a href="https://fdroid.link/#https://fdroid.haustein.cc/repo?fingerprint=06B735F0299A2A6B66717B9D9BF39A2A0507904BA539F1474C2FFB4958706F36">
-          <code style="color:#000000;font-weight:bold;">
-            https://fdroid.haustein.cc/repo
-          </code>
-        </a>
-      </p>
-      <p>
-        If you would like to manually verify the fingerprint (SHA-256) of the repository signing key, here it is:
-        <br>
-        <blockcode style="color:#000000;font-weight:bold;">
-          06 B7 35 F0 29 9A 2A 6B 66 71 7B 9D 9B F3 9A 2A 05 07 90 4B A5 39 F1 47 4C 2F FB 49 58 70 6F 36
-        </blockcode>
-      </p>
+<!--
+  Eigene Repo-Startseite, manuell gepflegt (Quelle: assets/index.html).
+  SPDX-License-Identifier: Apache-2.0
+
+  Ersetzt die fdroidserver-Standardseite und wird von scripts/publish.sh
+  nach `fdroid update` nach repo/ installiert. Die Promotion nach public/repo/
+  erfolgt separat manuell (Build + manuelle Promotion).
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fernweh – Autor-Repo</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" type="image/png" href="icons/repo-icon.png">
+</head>
+<body>
+  <header class="site-header">
+    <img class="site-logo" src="icons/repo-icon.png" alt="" width="56" height="56">
+    <div class="site-title">
+      <h1>Fernweh</h1>
+      <p class="site-subtitle">Eigenes F-Droid-Repo des Autors · nicht kuratiert</p>
     </div>
-  </body>
+  </header>
+
+  <main class="content">
+    <section class="panel" aria-labelledby="about-h">
+      <h2 id="about-h">Über dieses Repo</h2>
+      <p>
+        Diese Paketquelle wird vom Autor selbst gepflegt und enthält die App
+        <strong>Fernweh</strong> (Paket <code>dev.susertux.fernweh</code>). Es handelt
+        sich nicht um ein kuratiertes Repo des F-Droid-Teams. Fernweh ist zusätzlich
+        über GitHub Releases und Obtainium erhältlich; die App-Signatur bleibt dabei
+        identisch.
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="install-h">
+      <h2 id="install-h">Repo zu F-Droid hinzufügen</h2>
+      <ol class="steps">
+        <li>F-Droid öffnen → <em>Einstellungen</em> → <em>Paketquellen</em> → <em>+</em></li>
+        <li>Folgende URL eintragen:</li>
+      </ol>
+      <p class="repo-url"><code>https://fdroid.haustein.cc/repo</code></p>
+      <p>Fingerprint (SHA-256) des Repo-Signing-Keys zur manuellen Prüfung:</p>
+      <p class="fingerprint"><code>06:B7:35:F0:29:9A:2A:6B:66:71:7B:9D:9B:F3:9A:2A:05:07:90:4B:A5:39:F1:47:4C:2F:FB:49:58:70:6F:36</code></p>
+      <figure class="qr-box">
+        <img src="index.png" alt="QR-Code mit der Repo-URL" width="128" height="128">
+        <figcaption>QR-Code scannen oder die URL oben übernehmen.</figcaption>
+      </figure>
+    </section>
+
+    <section class="panel" aria-labelledby="apps-h">
+      <h2 id="apps-h">Enthaltene Apps <span class="count">(1)</span></h2>
+      <article class="app-card">
+        <h3>Fernweh — Reise-Countdown</h3>
+        <p class="app-meta">
+          <code>dev.susertux.fernweh</code>
+        </p>
+        <p>
+          Fernweh zeigt einen Countdown bis zur nächsten Reise direkt auf dem
+          Android-Homescreen — inklusive Abflugzeit und Foto des Reiseziels.
+        </p>
+        <p class="app-links">
+          <a href="https://github.com/susertux/fernweh">Projekt auf GitHub</a>
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Eigene Verteilerdateien dieses Repos stehen unter Apache-2.0. Maßgebliche
+      Lizenz- und Hinweistexte: <a href="NOTICE">NOTICE</a> und
+      <a href="licenses/Apache-2.0.txt">licenses/Apache-2.0.txt</a>.
+      Generierte Indexdateien sowie APK-, Icon- und Screenshot-Bestände sind
+      nicht umlizenziert.
+    </p>
+  </footer>
+</body>
 </html>
