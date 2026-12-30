@@ -1,0 +1,239 @@
+Fernweh F-Droid distributor — NOTICE
+Copyright 2026 susertux
+
+A. Own distributor files
+
+The own distributor files in the new release, including scripts/publish.sh,
+config.yml.template, assets/index.html, assets/index.css, README.md, SECURITY.md,
+.gitignore and their own copies under public/repo/, are licensed under
+Apache-2.0. See LICENSE and licenses/Apache-2.0.txt. Generated JSON/JAR/XML
+index files, APKs, icons, screenshots and third-party material are not
+relicensed by this grant. Older tags and releases remain unchanged.
+
+The repository HTML and CSS are independent own implementations installed after
+fdroid update. They replace the fdroidserver template output; fdroidserver is
+used only as a local tool. Existing evidence found no fdroidserver classes in
+the distributed index JARs.
+
+B. Historical Fernweh 2.0.2 / versionCode 35 APK
+
+Historical release tag: ccd724a8325813fda0bb1b24e0955803ff1b679f
+APK file name (in the distributed repository directory): dev.susertux.fernweh_35.apk
+APK SHA-256: d9543ea712d76e16764eb3f5b57d07751bad6127338064e45b7b99631857866e
+License of that historical app release: MIT. Exact MIT text:
+licenses/fernweh-MIT.txt
+SHA-256 262a7cb5059d87e887eaf477692b388b9e0c7959f7b99352e8c24979b452fd3c
+
+Historical flag notice embedded in the APK and preserved at:
+licenses/fernweh-2.0.2-flags-LICENSE.txt
+SHA-256 e97b07544d55dd7a2bd8ed1ad0285c3b5519b3bcd0afa0b214af163a0ab6af4d
+It documents the former Flagcdn, Nationalflaggen and Ceuta material. Its
+preservation does not validate those former claims or cure the related rights
+and attribution issues.
+
+The historical binary is not modified or relicensed by the new Apache-2.0 app
+candidate. Its active-download retirement is guarded by FERNWEH_RETIRE_35=1 and
+a newer versionCode after a green new release. This notice does not represent
+that the historical binary or its former flag notices have been cured.
+
+Fernweh app and distributed app material — NOTICE
+Copyright 2026 susertux
+
+1. Own code and original material
+
+The own source code and original material in this new release are licensed under
+Apache License 2.0, excluding the third-party material identified below. See
+licenses/Apache-2.0.txt. Older tags and releases remain under their original licenses;
+this notice does not relicense them. Third-party material remains under its
+respective licenses and is not relicensed by the Apache-2.0 grant for own code.
+
+2. Runtime components — conservative notice superset
+
+The release runtime classpath contains the following non-BOM components. This is
+a conservative notice superset, not a claim that every component is present in
+the final DEX. The two BOMs are excluded. Official POMs declare Apache-2.0;
+specific Kotlin-Stdlib portions with other licenses are listed in section 3.
+No NOTICE files were present in the downloaded binary artifacts. Twenty-seven
+embedded LICENSE.txt files were byte-identical, SHA-256
+809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.
+The complete Apache-2.0 text is included at licenses/Apache-2.0.txt.
+
+androidx.activity:
+  - activity:1.13.1
+  - activity-ktx:1.13.1
+androidx.annotation:
+  - annotation:1.10.0
+  - annotation-experimental:1.4.1
+  - annotation-jvm:1.10.0
+androidx.arch.core:
+  - core-common:2.2.0
+  - core-runtime:2.2.0
+androidx.collection:
+  - collection:1.4.2
+  - collection-jvm:1.4.2
+androidx.compose.runtime:
+  - runtime-annotation:1.9.0
+  - runtime-annotation-android:1.9.0
+androidx.concurrent:
+  - concurrent-futures:1.1.0
+androidx.core:
+  - core:1.20.0
+  - core-ktx:1.20.0
+  - core-viewtree:1.0.0
+androidx.interpolator:
+  - interpolator:1.0.0
+androidx.lifecycle:
+  - lifecycle-common:2.10.0
+  - lifecycle-common-jvm:2.10.0
+  - lifecycle-livedata-core:2.10.0
+  - lifecycle-runtime:2.10.0
+  - lifecycle-runtime-android:2.10.0
+  - lifecycle-runtime-ktx:2.10.0
+  - lifecycle-runtime-ktx-android:2.10.0
+  - lifecycle-viewmodel:2.10.0
+  - lifecycle-viewmodel-android:2.10.0
+  - lifecycle-viewmodel-ktx:2.10.0
+  - lifecycle-viewmodel-savedstate:2.10.0
+  - lifecycle-viewmodel-savedstate-android:2.10.0
+androidx.navigationevent:
+  - navigationevent:1.0.0
+  - navigationevent-android:1.0.0
+androidx.profileinstaller:
+  - profileinstaller:1.4.0
+androidx.savedstate:
+  - savedstate:1.4.0
+  - savedstate-android:1.4.0
+  - savedstate-ktx:1.4.0
+androidx.startup:
+  - startup-runtime:1.1.1
+androidx.tracing:
+  - tracing:1.2.0
+androidx.versionedparcelable:
+  - versionedparcelable:1.1.1
+com.google.guava:
+  - listenablefuture:1.0
+org.jetbrains:
+  - annotations:23.0.0
+org.jetbrains.kotlin:
+  - kotlin-stdlib:2.4.21
+org.jetbrains.kotlinx:
+  - kotlinx-coroutines-android:1.9.0
+  - kotlinx-coroutines-core:1.9.0 (POM-only)
+  - kotlinx-coroutines-core-jvm:1.9.0
+  - kotlinx-serialization-core:1.7.3 (POM-only)
+  - kotlinx-serialization-core-jvm:1.7.3
+org.jspecify:
+  - jspecify:1.0.0
+
+Attributions identified in official artifacts/source headers:
+- AndroidX components: Copyright The Android Open Source Project; years vary by
+  source file.
+- Guava listenablefuture: Copyright (C) 2007 The Guava Authors.
+- JetBrains annotations: Copyright 2000-2020 JetBrains s.r.o. and
+  Copyright 2000-2021 JetBrains s.r.o.
+- JSpecify: Copyright 2018-2020 The JSpecify Authors and Copyright 2022 The
+  JSpecify Authors.
+- kotlinx-serialization: Copyright 2017-2019, 2017-2020, 2017-2021, 2017-2022
+  and 2017-2023 JetBrains s.r.o.; use is governed by Apache-2.0.
+- kotlinx-coroutines: see the exact LICENSE and NOTICE files listed below.
+
+3. Kotlin Stdlib 2.4.21 and its documented third-party portions
+
+Official source commit: 9180ce6a7a7d3627f88b424717583f28ddca052d
+(https://github.com/JetBrains/kotlin/tree/v2.4.21).
+The official license/README.md identifies the following Stdlib portions. They
+are included conservatively because shrinking alone is not used here as proof
+that every potentially affected class is absent from the final artifact.
+
+- JetBrains-owned code: Apache-2.0. The official COPYRIGHT.txt states
+  Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language
+  contributors; individual source files carry varying years through 2026.
+  See licenses/kotlin-stdlib-COPYRIGHT.txt.
+- libraries/stdlib/src/kotlin/collections: derived from GWT, Copyright
+  2007-08 Google Inc.; Apache-2.0. See licenses/Apache-2.0.txt.
+- libraries/stdlib/src/kotlin/time: derived from ThreeTenBp, Copyright (c)
+  2007-present Stephen Colebourne & Michael Nascimento Santos; BSD-3-Clause.
+  See licenses/kotlin-threetenbp-BSD-3-Clause.txt.
+- libraries/stdlib/jvm/src/kotlin/util/UnsignedJVM.kt: derived from Guava's
+  UnsignedLongs, Copyright 2011 The Guava Authors; Apache-2.0. See
+  licenses/Apache-2.0.txt.
+- libraries/stdlib/jvm/src/kotlin/util/MathJVM.kt: derived from Boost special
+  math functions, Copyright Eric Ford & Hubert Holin 2001; Boost Software
+  License 1.0. See licenses/kotlin-boost-BSL-1.0.txt.
+
+The Kotlin NOTICE.txt at this tag expressly applies to the Kotlin Compiler
+distribution and is therefore not reused as a Stdlib NOTICE.
+
+4. kotlinx-coroutines 1.9.0
+
+Official tag: https://github.com/Kotlin/kotlinx.coroutines/tree/1.9.0
+The exact tag-level files are included because the official NOTICE expressly
+applies to the kotlinx.coroutines library:
+- licenses/kotlinx-coroutines-LICENSE.txt
+  SHA-256 b1febe6399dffb10d19d35e7663ab16300c93cb0476a94115df1cc0097a8ffd8
+- licenses/kotlinx-coroutines-NOTICE.txt
+  SHA-256 421d45acbd92670b4131621a28fcbb41ba0b747d3a336cb13fca38c0685426c4
+The NOTICE states: Copyright 2016-2024 JetBrains s.r.o and contributors.
+
+5. Material Design Icons — Apache-2.0
+
+Full upstream license text: licenses/material-design-icons-Apache-2.0.txt
+Upstream repository: https://github.com/google/material-design-icons
+Pinned commit: 10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7
+
+"send":
+- Upstream path: android/content/send/materialiconsround/black/res/drawable/round_send_24.xml
+- Upstream SHA-256: 454d47d81a846ba1f0b4ff33703fb3fc0cbc7ae0ad6c7adea0ca5771d38360d2
+- Local derivatives: app/src/main/res/drawable/ic_launcher_foreground.xml,
+  assets/fernweh-icon.svg, assets/fernweh-banner.svg and derived store graphics.
+- Changes: own launcher dimensions/viewport and white fill; own icon/banner
+  backgrounds, gradients, text, positioning and scaling. The Material path is
+  not relicensed by the own-code grant.
+
+"flight":
+- Upstream path: android/maps/flight/materialiconssharp/black/res/drawable/sharp_flight_24.xml
+- Upstream SHA-256: df0f43e0622481206476a1903f0e7c321ef2b4efea55189fc87ef588f89f2de7
+- Local file: app/src/main/res/drawable/ic_notification.xml
+  SHA-256 a4155884012ecbda59f40beb629665f34d5f74c711cbd35c9efbf39d3dc36275
+- Changes: pathData retained from the pinned upstream file; theme tint removed;
+  fill and formatting adjusted for the local notification style.
+
+6. lipis/flag-icons 7.10.0 — MIT
+
+Upstream: https://github.com/lipis/flag-icons
+Pinned commit: 800b69b1fdc022f14592d15ee4335d1db3b0f723
+Copyright (c) 2013 Panayiotis Lipiridis
+Full MIT text: licenses/lipis-MIT.txt
+SHA-256 8f1195d55a2fd315a07d812328470ca9ba2abb78c8d317ff19619d5125e00cea
+
+The 273 PNG files in the new flag set are rendered from the corresponding
+flags/4x3/<code>.svg files at this commit using:
+  /usr/bin/resvg 0.46.0 --width 320 --height 240
+Each output is a 320x240 RGBA PNG. See licenses/fernweh-flags-LICENSE.txt for the flag-set note.
+The flags remain third-party material under MIT.
+
+7. Demo Mallorca image
+
+Local file: app/src/main/res/raw/demo_mallorca.jpg
+SHA-256 ceb9c895b49f3abf0726acab21941f928b8dc81137184867a7f4df43b55955fe
+Source page: https://commons.wikimedia.org/wiki/File:Flag_of_Mallorca.svg
+Commons page ID: 1240767
+Artist identified by the Commons API: Himasaram
+Credit identified by the Commons API: based on File:Flag_of_the_Balearic_Islands.svg
+The Commons API identifies the work as Public domain and attribution as not
+required. Commons also displays an insignia/non-copyright-restrictions note;
+no additional rights are granted by this notice.
+
+Derivation evidence:
+- Source SVG SHA-256: 4a1c6522dc0cc5549f8c72e290ae9a312b7f38af6ef848fa3bfe9ae5a788f810
+- Thumbnail: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Flag_of_Mallorca.svg/1280px-Flag_of_Mallorca.svg.png
+- Thumbnail SHA-256: 4a99e6308b00cf6ec4f144ca5b8d38b1db4bb2eac10fc2628602b710abc20236
+- Local JPEG: 1280x854, quality 84, subsampling 2. Re-encoding the thumbnail
+  with those parameters reproduces the decoded local pixels exactly (MSE 0.0);
+  file bytes and EXIF metadata differ and are documented separately.
+- No GPS or orientation tags were identified in the local file.
+
+8. Removed flag material
+
+The new candidate removes the former Flagcdn, Nationalflaggen and Ceuta assets.
+They are not part of the new flag set and are not relicensed by this notice.

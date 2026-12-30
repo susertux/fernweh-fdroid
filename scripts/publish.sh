@@ -1,22 +1,38 @@
 #!/usr/bin/env bash
-# Fernweh im eigenen F-Droid-Repo veröffentlichen.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 susertux
+#
+# Fernweh im eigenen F-Droid-Repo BAUEN (Build + manuelle Promotion).
+#
+# WICHTIG: Dieses Skript veraendert public/repo/ NICHT. Es baut und prueft ausschliesslich
+# das lokale, gitignorierte repo/. Die Promotion nach public/repo/ erfolgt manuell
+# (siehe README) — erst nach gruenem Release und gesonderter exakter Freigabe.
 #
 # Ablauf:
-#   1. Metadaten frisch aus dem App-Repo ziehen (einzige Pflegequelle:
-#      docs/store/fdroid/*.yml + fastlane/metadata/android/<locale>/)
-#   2. Release-APK von GitHub holen (Version steht in der yml)
-#   3. config.yml aus Template + lokalen Secrets generieren
-#   4. fdroid update  ->  repo/ (Index signiert mit dem Repo-Key)
-#
-# Danach: git add repo && git commit && git push
-#         -> Cloudflare Pages (Git-Integration, Output "repo") deployed automatisch.
+#   0.  public/repo muss als Verzeichnis vorhanden sein (sonst Exit vor dem Build).
+#   0a. Legal-Preflight VOR Netzwerk: Fail-closed gegen Symlinks/Nicht-Regular-Dateien
+#       (public/repo, assets, licenses, LICENSE, NOTICE), Root-LICENSE/-NOTICE nichtleer,
+#       Manifest vorhanden + sha256sum -c + exakte Inventur (auch nicht aufgeführte
+#       Dateien wie licenses/unlisted.txt oder licenses/sub/manifest.sha256 brechen ab).
+#   0b. Anfangsbestand: nur das lokale repo/ neu aus public/repo/ aufbauen (cp -a, set -e),
+#       danach repo/ auf Nicht-Regular-Dateien prüfen.
+#   1.  Metadaten frisch aus dem App-Repo ziehen (Netzwerk)
+#   2.  Release-APK von GitHub holen (Netzwerk); VC nur als ^[0-9]+$ validiert
+#   3.  config.yml aus Template + lokalen Secrets generieren
+#   4.  fdroid update  ->  repo/ (Index signiert mit dem Repo-Key)
+#       Vor eigenen Schreibzugriffen (4a/4b): repo/ und Quellen auf Nicht-Regular-Dateien prüfen.
+#   4a. Eigene index.html/index.css aus assets/ nach repo/ installieren
+#       (cp --remove-destination, Hash-Prüfung)
+#   4b. Legal-Dateien nach repo/ spiegeln (repo/licenses leeren, LICENSE/NOTICE mit
+#       cp --remove-destination kopieren)
+#   4c. Finale Prüfung im lokalen repo/: Legal-Inventur + Manifest + eigene Index-Hashes
+#   5.  Fertig: lokales repo/ geprüft, public/repo unverändert, manuelle Promotion nötig
 #
 # Voraussetzungen: fdroidserver (fdroid), gh (angemeldet), curl, Android SDK.
-# Secrets liegen NICHT in diesem Repo, sondern unter
-#   $FERNWEH_FDROID_SECRETS (Default: ~/.fernweh-fdroid)
-#     repo.jks   Repo-Signing-Keystore
-#     repo.pass  Passwort (hex)
-# extern sichern! Verlust = Index-Signatur wechselt, Nutzer müssen das Repo neu hinzufügen.
+# Secrets unter $FERNWEH_FDROID_SECRETS (Default: ~/.fernweh-fdroid): repo.jks, repo.pass.
+#
+# Pflicht-Legaldateien (zentral gepflegt): LICENSE, NOTICE, licenses/manifest.sha256
+# (+ licenses/<datei>). Das Manifest enthält relative Pfade und nicht sich selbst.
 
 set -euo pipefail
 
@@ -28,12 +44,84 @@ PKG="dev.susertux.fernweh"
 
 cd "$ROOT"
 
-# repo/ ist nur lokaler Arbeitsstand; die committed Wahrheit liegt in public/repo/
-# (Pages-Output). Alte APKs von dort übernehmen, damit sie im Index bleiben.
-if [ -d public/repo ]; then
-  mkdir -p repo
-  cp -rn public/repo/. repo/ 2>/dev/null || true
-fi
+# Fail-closed: bricht ab (return 1), wenn unter $1 etwas liegt, das weder Verzeichnis
+# noch reguläre Datei ist (Symlink, FIFO, Socket, Device, ...). Existiert $1 nicht,
+# wird hier nichts geprüft (Existenz wird andernorts geprüft).
+check_no_special() {
+  local path="$1" bad
+  { [ -e "$path" ] || [ -L "$path" ]; } || return 0
+  # find-Status EXPLIZIT prüfen (kein 2>/dev/null, stderr bleibt sichtbar): ein
+  # find-Fehler darf nicht als "leer" und damit fail-open enden. Erst danach bad prüfen.
+  if ! bad=$(find "$path" ! -type d ! -type f -print -quit); then
+    echo "FEHLER: find auf '$path' fehlgeschlagen - fail-closed Abbruch" >&2
+    return 1
+  fi
+  if [ -n "$bad" ]; then
+    echo "FEHLER: '$path' enthält nicht-reguläre Einträge (Symlink/FIFO/...): $bad" >&2
+    return 1
+  fi
+  return 0
+}
+
+# Prüft in Verzeichnis $1: keine Nicht-Regular-Dateien in licenses/, LICENSE, NOTICE;
+# Manifest-Integrität (sha256sum -c) und exakte Legal-Inventur.
+check_legal() {
+  local dir="$1" out
+  check_no_special "$dir/licenses" || return 1
+  check_no_special "$dir/LICENSE" || return 1
+  check_no_special "$dir/NOTICE" || return 1
+  if ! out=$( cd "$dir" && sha256sum -c licenses/manifest.sha256 2>&1 ); then
+    echo "FEHLER: Manifest-Prüfung fehlgeschlagen in '$dir':" >&2
+    printf '%s\n' "$out" | grep -E 'FAILED|WARNING|No such file' >&2 || printf '%s\n' "$out" >&2
+    return 1
+  fi
+  local m_list a_list
+  # Command-Substitutionen EXPLIZIT absichern (if !), damit sed/find/sort-Fehler auch in
+  # ||-Kontexten nicht fail-open werden (pipefail ist via "set -euo pipefail" aktiv).
+  if ! m_list=$(sed -E 's/^[0-9a-f]{64} [ *]//' "$dir/licenses/manifest.sha256" | sort); then
+    echo "FEHLER: Manifest-Pfade in '$dir' nicht lesbar (sed/sort) - fail-closed Abbruch" >&2
+    return 1
+  fi
+  # Inventur: alle Nicht-Verzeichnisse außer dem WURZEL-Manifest. Nicht-reguläre
+  # Dateien (Symlinks/FIFOs) erscheinen so ebenfalls und fallen als nicht aufgeführt auf;
+  # licenses/sub/manifest.sha256 wird NICHT ausgenommen und damit als nicht aufgeführt erkannt.
+  if ! a_list=$( cd "$dir" && {
+    for f in LICENSE NOTICE; do { [ -e "$f" ] || [ -L "$f" ]; } && printf '%s\n' "$f"; done
+    find licenses ! -type d ! -path 'licenses/manifest.sha256'
+  } | sort ); then
+    echo "FEHLER: Legal-Inventur in '$dir' nicht ermittelbar (find/sort) - fail-closed Abbruch" >&2
+    return 1
+  fi
+  if [ "$m_list" != "$a_list" ]; then
+    echo "FEHLER: Legal-Inventur in '$dir' weicht vom Manifest ab (< Manifest, > tatsächlich):" >&2
+    diff <(printf '%s\n' "$m_list") <(printf '%s\n' "$a_list") >&2 || true
+    return 1
+  fi
+  return 0
+}
+
+echo "== 0/5 Voraussetzungen"
+[ -d public/repo ] || { echo "FEHLER: public/repo fehlt als Verzeichnis - Abbruch vor dem Build" >&2; exit 1; }
+
+echo "== 0a/5 Legal-Preflight (vor Netzwerk, fail-closed gegen Symlinks)"
+# Vor dem initialen cp: public/repo und assets auf Nicht-Regular-Dateien prüfen.
+check_no_special public/repo || exit 1
+check_no_special assets || exit 1
+[ -s LICENSE ] || { echo "FEHLER: Root-LICENSE fehlt oder ist leer" >&2; exit 1; }
+[ -s NOTICE ] || { echo "FEHLER: Root-NOTICE fehlt oder ist leer" >&2; exit 1; }
+[ -s licenses/manifest.sha256 ] || { echo "FEHLER: licenses/manifest.sha256 fehlt oder ist leer" >&2; exit 1; }
+check_legal "$ROOT"   # prüft auch licenses/, LICENSE, NOTICE auf Nicht-Regular-Dateien
+echo "   Legal-Preflight OK (Manifest + exakte Inventur + keine Symlinks)"
+
+echo "== 0b/5 Bereinigung lokaler Arbeitsstände & Anfangsbestand"
+# Nur lokale, gitignorierte Arbeitsstände bereinigen, damit Symlinks aus früheren
+# Läufen keine fetch-/sed-/cp-Ziele umleiten können. public/repo und die geprüften
+# Quellen bleiben unangetastet; config.yml.template bleibt erhalten.
+rm -rf repo metadata config
+rm -f config.yml repo-icon.png
+mkdir -p repo
+cp -a public/repo/. repo/
+check_no_special repo || exit 1   # nach dem initialen Copy
 
 for cmd in fdroid gh curl; do
   command -v "$cmd" >/dev/null || { echo "FEHLT: $cmd"; exit 1; }
@@ -74,7 +162,9 @@ rm -f repo/icons/category_*.png
 echo "== 2/5 Release-APK holen"
 VERSION=$(grep -E '^CurrentVersion:' "metadata/$PKG.yml" | head -1 | awk '{print $2}' | tr -d "\"'")
 VC=$(grep -E '^CurrentVersionCode:' "metadata/$PKG.yml" | head -1 | awk '{print $2}' | tr -d "\"'")
-[ -n "$VERSION" ] && [ -n "$VC" ] || { echo "FEHLT: CurrentVersion/Code in der yml"; exit 1; }
+[ -n "$VERSION" ] || { echo "FEHLT: CurrentVersion in der yml"; exit 1; }
+# VC nur als numerisch validieren (kein numerischer Vergleich, kein Guard).
+[[ "$VC" =~ ^[0-9]+$ ]] || { echo "FEHLER: CurrentVersionCode '$VC' ist nicht numerisch (^[0-9]+$)" >&2; exit 1; }
 APK="repo/${PKG}_${VC}.apk"
 if [ ! -f "$APK" ]; then
   mkdir -p repo
@@ -99,17 +189,50 @@ chmod 600 config.yml
 echo "== 4/5 fdroid update (Index bauen + signieren)"
 fdroid update
 
+# Fail-closed UNMITTELBAR nach fdroid update und VOR der Status-Löschung: ein
+# injizierter repo/status-Pfad (Symlink/FIFO) wird erkannt, statt still gelöscht zu werden.
+check_no_special repo || exit 1
 # Diagnose-Status enthält lokale Metadaten und wird nicht veröffentlicht.
 rm -rf repo/status
 
-echo "== 4b/5 Nach public/repo/ spiegeln (Pages-Output)"
-# Repo-Icon an den Pfad kopieren, den der Index referenziert (repo-icon.png)
-[ -f repo/icons/repo-icon.png ] && cp repo/icons/repo-icon.png repo/repo-icon.png
-mkdir -p public
-rm -rf public/repo
-cp -r repo public/repo
+# Vor eigenen Schreibzugriffen (4a/4b): Quellen auf Nicht-Regular-Dateien prüfen
+# (repo/ wurde oben bereits direkt nach fdroid update geprüft).
+check_no_special assets || exit 1
+check_no_special licenses || exit 1
+check_no_special LICENSE || exit 1
+check_no_special NOTICE || exit 1
 
-echo "== 5/5 Fertig: $PKG $VERSION ($VC) im Index"
-echo "Nächste Schritte:"
-echo "  git add public && git commit -m \"repo: $PKG $VERSION ($VC)\" && git push"
-echo "  (Cloudflare Pages deployed bei Push automatisch, sobald das Projekt verbunden ist)"
+echo "== 4a/5 Eigene Index-Seite (assets/) nach repo/ installieren"
+# cp --remove-destination: ein Destination-Symlink wird entfernt statt verfolgt.
+for f in index.html index.css; do
+  [ -f "assets/$f" ] || { echo "FEHLT: assets/$f"; exit 1; }
+  cp --remove-destination "assets/$f" "repo/$f"
+  src_sum=$(sha256sum "assets/$f" | awk '{print $1}')
+  dst_sum=$(sha256sum "repo/$f"  | awk '{print $1}')
+  [ "$src_sum" = "$dst_sum" ] || { echo "FEHLER: Hash-Mismatch bei $f"; exit 1; }
+  echo "   assets/$f -> repo/$f  sha256:$dst_sum"
+done
+
+echo "== 4b/5 Legal-Dateien nach repo/ spiegeln"
+# repo/licenses leeren (verwaiste Zieldateien entfernen), dann Root licenses/.
+# inklusive Manifest kopieren; Root-LICENSE und Root-NOTICE mit --remove-destination.
+rm -rf repo/licenses
+mkdir -p repo/licenses
+cp -a licenses/. repo/licenses/
+cp --remove-destination LICENSE repo/LICENSE
+cp --remove-destination NOTICE repo/NOTICE
+
+echo "== 4c/5 Finale Prüfung im lokalen repo/"
+check_legal "$ROOT/repo"
+for f in index.html index.css; do
+  a_sum=$(sha256sum "assets/$f" | awk '{print $1}')
+  b_sum=$(sha256sum "repo/$f" | awk '{print $1}')
+  [ "$a_sum" = "$b_sum" ] || { echo "FEHLER: Index-Hash-Mismatch bei repo/$f" >&2; exit 1; }
+done
+echo "   repo/ geprüft: Legal-Inventur + Manifest + eigene Index-Hashes OK"
+
+echo "== 5/5 Build geprüft (KEIN Publish)"
+echo "Lokales repo/ ist geprüft und bereit."
+echo "public/repo/ wurde NICHT veraendert."
+echo "Manuelle Promotion erforderlich: repo/ nach public/repo/ uebernehmen — erst nach"
+echo "gruenem Release und gesonderter exakter Freigabe (siehe README)."
