@@ -11,6 +11,9 @@ metadata/
 /archive/
 /tmp/
 
+# Diagnose-Status mit lokalen Metadaten nicht veröffentlichen
+/public/repo/status/
+
 # Repo-Signing-Key gehört niemals ins Repo (ligt unter ~/.fernweh-fdroid/):
 *.jks
 *.keystore

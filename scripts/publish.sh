@@ -103,6 +103,9 @@ chmod 600 config.yml
 echo "== 4/5 fdroid update (Index bauen + signieren)"
 fdroid update
 
+# Diagnose-Status enthält lokale Metadaten und wird nicht veröffentlicht.
+rm -rf repo/status
+
 echo "== 4b/5 Nach public/repo/ spiegeln (Pages-Output)"
 # Repo-Icon an den Pfad kopieren, den der Index referenziert (repo-icon.png)
 [ -f repo/icons/repo-icon.png ] && cp repo/icons/repo-icon.png repo/repo-icon.png
